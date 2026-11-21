@@ -1,0 +1,8 @@
+conf/seccomp.json is derived from the Moby project's profiles/seccomp/default.json
+(v27.5.1), copyright Docker, Inc. and the Moby authors, licensed under the Apache License,
+Version 2.0 (LICENSES/Apache-2.0.txt). cima_start/seccomp.py narrows its identity-change
+rules; build/seccomp.sh regenerates it.
+
+The image (not distributed) contains Open OSCAR Server (MIT), Node.js, codex-acp and the
+Codex CLI, claude-agent-acp and Claude Code, and Google's Antigravity CLI, each under its
+own licence and terms.

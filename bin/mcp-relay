@@ -1,0 +1,29 @@
+#!/usr/bin/python3
+"""An MCP server for the agent in this container, over stdio: stdin and stdout relayed to
+the Unix socket cima_acp gives for it (/run/cima-acp/AGENT/NAME.sock). cima_acp holds the server's
+address and token; nothing here does."""
+import os
+import socket
+import sys
+import threading
+
+s = socket.socket(socket.AF_UNIX, socket.SOCK_STREAM)
+s.connect(sys.argv[1])
+
+
+def up():
+    while True:
+        b = os.read(0, 65536)
+        if not b:
+            break
+        s.sendall(b)
+    s.shutdown(socket.SHUT_WR)
+
+
+threading.Thread(target=up, daemon=True).start()
+while True:
+    b = s.recv(65536)
+    if not b:
+        break
+    sys.stdout.buffer.write(b)
+    sys.stdout.buffer.flush()

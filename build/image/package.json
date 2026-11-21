@@ -1,0 +1,9 @@
+{
+  "name": "cima-acp-agents",
+  "private": true,
+  "description": "The ACP agents cima_acp runs from npm, pinned; package-lock.json pins the rest.",
+  "dependencies": {
+    "@agentclientprotocol/codex-acp": "2.5.0",
+    "@agentclientprotocol/claude-agent-acp": "0.101.0"
+  }
+}

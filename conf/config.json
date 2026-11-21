@@ -1,0 +1,15 @@
+{
+  "public_host": "192.0.2.10",
+  "auth": false,
+  "users": {"Eric": {"about": "AIM 4.7 on Mac OS 9"}},
+  "share": {"path": "/share", "tool": true, "mac_files": true},
+  "web": {"web_root": "/share/cima", "artifacts_dir": "/share/cima/artifacts",
+          "public_url": "http://cima.example/", "http_port": 8000},
+  "agents": {
+    "ChatGPT": {"kind": "codex"},
+    "Claude": {"kind": "claude-code", "model": "claude-sonnet-5-5"},
+    "Gemini": {"kind": "antigravity"}
+  },
+  "mcp": {},
+  "instructions": {"text": "The Macs are on the same network as this server.", "files": []}
+}
