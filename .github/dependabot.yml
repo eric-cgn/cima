@@ -1,0 +1,18 @@
+# Dependabot looks once a week at the npm packages of the cima image (build/image). It
+# opens one pull request for their minor and patch updates, and a separate one for a new
+# major version. It only offers a release once it is two weeks old, because the agents
+# are chosen that way (build/image/version.sh).
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /build/image
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 2
+    cooldown:
+      default-days: 14
+    commit-message:
+      prefix: Image
+    groups:
+      agents:
+        update-types: [minor, patch]
